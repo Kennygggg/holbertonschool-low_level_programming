@@ -14,6 +14,7 @@ void _puts_recursion(const char *s)
 
 	if (s[index] == '\0')
 	{
+		_putchar('\n');
 		return;
 	}
 
