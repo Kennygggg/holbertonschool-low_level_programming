@@ -23,7 +23,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	index = 0;
 	current_node = *h;
 
-	if (*h == NULL | idx == 0)
+	if (*h == NULL || idx == 0)
 	{
 		return (NULL);
 	}
