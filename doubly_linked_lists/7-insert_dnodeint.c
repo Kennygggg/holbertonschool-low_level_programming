@@ -16,36 +16,42 @@
 dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 {
 	dlistint_t *current_node;
-	dlistint_t *next_node;
 	dlistint_t *new_node;
-	unsigned int index;
+	dlistint_t *previous_node;
 
-	index = 0;
 	current_node = *h;
-
-	if (*h == NULL || idx == 0)
-	{
-		return (NULL);
-	}
-
-	while (index < idx)
-	{
-		next_node = current_node->next;
-		current_node = next_node;
-		index++;
-	}
+	previous_node = NULL;
 
 	new_node = malloc(sizeof(dlistint_t));
 	if (new_node == NULL)
-	{
 		return (NULL);
-	}
 
-	next_node = current_node->next;
-	current_node->next = new_node;
 	new_node->n = n;
-	new_node->next = next_node;
-	new_node->prev = current_node;
-	next_node->prev = new_node;
-	return (new_node);
+
+	if (idx == 0)
+	{
+		new_node->prev = NULL;
+		new_node->next = current_node;
+		current_node->prev = new_node;
+		current_node = new_node;
+	}
+	else
+	{
+		current_node = get_dnodeint_at_index(current_node, idx);
+		if (current_node->next == NULL)
+		{
+			new_node->prev = current_node;
+			new_node->next = NULL;
+			current_node->next = new_node;
+		}
+		else
+		{
+			previous_node = current_node->prev;
+			previous_node->next = new_node;
+			new_node->prev = previous_node;
+			new_node->next = current_node;
+			current_node->prev = new_node;
+		}
+	}
+	return (current_node);
 }
