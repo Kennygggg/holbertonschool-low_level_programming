@@ -21,15 +21,15 @@ dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 	current_node = head;
 	i = 0;
 
-	while (i < index)
+	while (i == index)
 	{
+		i++;
 		if (current_node == NULL)
 		{
 			return (NULL);
 		}
 		next_node = current_node->next;
 		current_node = next_node;
-		i++;
 	}
 	return (current_node);
 }
