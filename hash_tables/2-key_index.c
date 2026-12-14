@@ -1,8 +1,13 @@
 #include "hash_tables.h"
 
 /**
-*
-*
+ * key_index - function that gives you the index of a key.
+ *
+ * @size: the value of hash size.
+ *
+ * @key: string from main.
+ *
+ * Return: returns a well calculated key index.
 */
 
 
