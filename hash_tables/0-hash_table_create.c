@@ -1,9 +1,11 @@
 #include "hash_tables.h"
 
 /**
+* hash_table_create -  function that creates a hash table.
 *
+* @size: value of size needed for creating hash table.
 *
-*
+* Return: Hash Table.
 */
 
 
