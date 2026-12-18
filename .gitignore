@@ -1,5 +1,13 @@
-*.swp
-*.swo
-*.dSY
-*.dSYM
-*.plist
+# Ignore everything
+*
+
+# Allow directories (required to traverse into subfolders)
+!*/
+
+# Allow specific file types and project files
+!*.c
+!*.h
+!Makefile
+!README.md
+!.gitignore
+EOF
